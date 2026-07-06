@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKI — Edits Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --panel:#121218;
+    --panel-2:#191922;
+    --line:#232330;
+    --text:#f2f2f5;
+    --muted:#8f8fa3;
+    --anime:#4fd1c5;
+    --anime-dim:#1c3a37;
+    --kdrama:#e6394f;
+    --kdrama-dim:#3a1620;
+    --white-box:#f5f5f2;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    overflow-x:hidden;
+    position:relative;
+  }
+  /* subtle static/grain texture */
+  body::before{
+    content:"";
+    position:fixed;inset:0;
+    pointer-events:none;
+    z-index:2;
+    opacity:.035;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .scanline{
+    position:fixed;inset:0;z-index:3;pointer-events:none;
+    background:repeating-linear-gradient(to bottom, rgba(255,255,255,0.015) 0px, rgba(255,255,255,0.015) 1px, transparent 1px, transparent 3px);
+  }
+
+  .wrap{max-width:1160px;margin:0 auto;padding:0 28px;}
+
+  /* NAV */
+  nav{
+    position:sticky;top:0;z-index:20;
+    background:rgba(10,10,15,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px;}
+  .logo{
+    font-family:'Anton',sans-serif;
+    font-size:26px;letter-spacing:1px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .logo span{color:var(--kdrama);}
+  .nav-tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:100px;padding:4px;}
+  .nav-tab{
+    font-family:'JetBrains Mono',monospace;
+    font-size:12px;font-weight:500;letter-spacing:.5px;text-transform:uppercase;
+    padding:9px 18px;border-radius:100px;cursor:pointer;color:var(--muted);
+    transition:all .25s ease; user-select:none; border:1px solid transparent;
+  }
+  .nav-tab.active-anime{background:var(--anime-dim);color:var(--anime);border-color:var(--anime);}
+  .nav-tab.active-kdrama{background:var(--kdrama-dim);color:var(--kdrama);border-color:var(--kdrama);}
+
+  /* HERO */
+  .hero{padding:96px 0 70px;position:relative;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);
+    letter-spacing:2px;text-transform:uppercase;margin-bottom:22px;display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:8px;height:8px;background:var(--kdrama);border-radius:50%;box-shadow:0 0 10px var(--kdrama);}
+  .hook-box{
+    display:inline-block;
+    background:var(--white-box);
+    color:#0a0a0f;
+    font-family:'Anton',sans-serif;
+    font-size:clamp(34px,6.2vw,74px);
+    line-height:1.02;
+    padding:10px 22px;
+    transform:rotate(-1.2deg);
+    box-shadow:0 10px 0 rgba(0,0,0,0.4);
+    margin-bottom:14px;
+  }
+  .hook-box.line2{transform:rotate(0.8deg);background:var(--text);}
+  h1{margin-bottom:28px;}
+  .hero-sub{
+    font-size:17px;color:var(--muted);max-width:520px;line-height:1.65;margin-bottom:38px;
+  }
+  .hero-sub b{color:var(--text);}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;}
+  .btn{
+    font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:500;
+    padding:14px 24px;border-radius:8px;text-decoration:none;letter-spacing:.3px;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .2s ease, box-shadow .2s ease;
+    border:1px solid var(--line);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-anime{background:var(--anime);color:#04211d;}
+  .btn-anime:hover{box-shadow:0 8px 24px rgba(79,209,197,.25);}
+  .btn-kdrama{background:var(--kdrama);color:#2a050a;}
+  .btn-kdrama:hover{box-shadow:0 8px 24px rgba(230,57,79,.28);}
+
+  /* STATS STRIP */
+  .stats{display:flex;gap:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:56px;}
+  .stat{flex:1;padding:22px 24px;border-right:1px solid var(--line);}
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Anton',sans-serif;font-size:30px;}
+  .stat .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;margin-top:4px;}
+  .stat.a .num{color:var(--anime);}
+  .stat.k .num{color:var(--kdrama);}
+
+  /* SECTION */
+  section.channel{padding:70px 0;border-top:1px solid var(--line);}
+  .channel-head{display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:38px;flex-wrap:wrap;gap:18px;}
+  .channel-title{font-family:'Anton',sans-serif;font-size:clamp(28px,4vw,44px);display:flex;align-items:center;gap:14px;}
+  .dot{width:12px;height:12px;border-radius:50%;display:inline-block;}
+  .dot.a{background:var(--anime);box-shadow:0 0 14px var(--anime);}
+  .dot.k{background:var(--kdrama);box-shadow:0 0 14px var(--kdrama);}
+  .channel-meta{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+  .channel-desc{color:var(--muted);font-size:15px;max-width:600px;margin-bottom:36px;line-height:1.6;}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;}
+  .card{
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    transition:transform .3s ease, border-color .3s ease;position:relative;
+  }
+  .card:hover{transform:translateY(-6px);}
+  .card.a:hover{border-color:var(--anime);}
+  .card.k:hover{border-color:var(--kdrama);}
+  .card-caption{
+    position:absolute;top:12px;left:12px;right:12px;z-index:5;
+    background:var(--white-box);color:#0a0a0f;
+    font-family:'Anton',sans-serif;font-size:14px;line-height:1.15;
+    padding:7px 10px;border-radius:3px;transform:rotate(-1deg);
+    box-shadow:0 4px 0 rgba(0,0,0,.35);
+    pointer-events:none;
+  }
+  .embed-wrap{position:relative;width:100%;aspect-ratio:9/16;background:#000;}
+  .embed-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;}
+  .card-foot{padding:14px 16px;display:flex;justify-content:space-between;align-items:center;}
+  .card-foot span{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);}
+
+  .channel-cta{
+    margin-top:40px;padding:26px 28px;border-radius:14px;
+    display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;
+  }
+  .channel-cta.a{background:var(--anime-dim);border:1px solid var(--anime);}
+  .channel-cta.k{background:var(--kdrama-dim);border:1px solid var(--kdrama);}
+  .channel-cta p{font-family:'Inter',sans-serif;font-size:14px;color:var(--text);max-width:400px;}
+  .channel-cta p b{display:block;font-family:'Anton',sans-serif;font-size:20px;margin-bottom:4px;}
+
+  footer{padding:44px 0 60px;border-top:1px solid var(--line);text-align:center;}
+  footer p{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--muted);}
+  footer .credit{margin-top:6px;color:#5c5c6e;}
+
+  [data-tab-panel]{display:none;}
+  [data-tab-panel].visible{display:block;animation:fadeIn .45s ease;}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(10px);}to{opacity:1;transform:translateY(0);}}
+
+  @media (max-width:640px){
+    .nav-tabs{transform:scale(.9);}
+    .stats{flex-direction:column;}
+    .stat{border-right:none;border-bottom:1px solid var(--line);}
+    .stat:last-child{border-bottom:none;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation:none !important;transition:none !important;}
+  }
+</style>
+</head>
+<body>
+<div class="scanline"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="logo">AKI<span>.</span>EDITS</div>
+    <div class="nav-tabs">
+      <div class="nav-tab active-anime" id="navAnime" onclick="showTab('anime')">Anime_Dx</div>
+      <div class="nav-tab" id="navKdrama" onclick="showTab('kdrama')">Aki Edits</div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Video Editor · Delhi, India</div>
+    <h1>
+      <span class="hook-box">STOP SCROLLING.</span><br>
+      <span class="hook-box line2">WATCH THIS.</span>
+    </h1>
+    <p class="hero-sub">I'm <b>Aki</b> — I cut anime and K-drama moments into edits people can't skip. Two channels, one obsession with the perfect frame. Pick a lane below and press play.</p>
+    <div class="cta-row">
+      <a class="btn btn-anime" href="https://youtube.com/@animedexk7" target="_blank" rel="noopener">▶ Subscribe · Anime_Dx</a>
+      <a class="btn btn-kdrama" href="https://youtube.com/@AKI_VFX-v6l" target="_blank" rel="noopener">▶ Subscribe · Aki Edits</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat a"><div class="num">267</div><div class="lbl">Anime_Dx Subs</div></div>
+      <div class="stat a"><div class="num">151</div><div class="lbl">Anime_Dx Videos</div></div>
+      <div class="stat k"><div class="num">8</div><div class="lbl">Aki Edits Subs</div></div>
+      <div class="stat k"><div class="num">25</div><div class="lbl">Aki Edits Videos</div></div>
+    </div>
+  </div>
+</header>
+
+<!-- ANIME_DX -->
+<section class="channel" id="panel-anime" data-tab-panel>
+  <div class="wrap">
+    <div class="channel-head">
+      <div class="channel-title"><span class="dot a"></span>Anime_Dx</div>
+      <div class="channel-meta">@animedexk7 · Quotes · Emotion · Anime</div>
+    </div>
+    <p class="channel-desc">Big changes begin with a single thought. Through anime, we find the words for feelings we can't say ourselves — character pain, nostalgia, and the lines that hit too close.</p>
+
+    <div class="grid">
+      <div class="card a">
+        <div class="card-caption">Fan favorite edit</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/4bVEko2V2IM" title="Anime_Dx short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>ANIME_DX</span><span>▶ shorts</span></div>
+      </div>
+      <div class="card a">
+        <div class="card-caption">Deep emotional cut</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/nwJ9vaRgLIw" title="Anime_Dx short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>ANIME_DX</span><span>▶ shorts</span></div>
+      </div>
+      <div class="card a">
+        <div class="card-caption">"When bro said..."</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/OrVHPihUeto" title="Anime_Dx short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>ANIME_DX</span><span>▶ shorts</span></div>
+      </div>
+      <div class="card a">
+        <div class="card-caption">POV: nostalgia hits</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/kS_9a0zOKAc" title="Anime_Dx short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>ANIME_DX</span><span>▶ shorts</span></div>
+      </div>
+    </div>
+
+    <div class="channel-cta a">
+      <p><b>New anime edits, always.</b>Character pain, quotes, and the moments you rewatch on loop.</p>
+      <a class="btn btn-anime" href="https://youtube.com/@animedexk7" target="_blank" rel="noopener">Visit Anime_Dx →</a>
+    </div>
+  </div>
+</section>
+
+<!-- AKI EDITS / AKI VFX -->
+<section class="channel" id="panel-kdrama" data-tab-panel>
+  <div class="wrap">
+    <div class="channel-head">
+      <div class="channel-title"><span class="dot k"></span>Aki Edits</div>
+      <div class="channel-meta">@AKI_VFX-v6l · K-Drama Edits</div>
+    </div>
+    <p class="channel-desc">Welcome to AKI VFX. Intense character moments, plot-twist reveals, and the scenes from your favorite K-dramas — cut for maximum impact.</p>
+
+    <div class="grid">
+      <div class="card k">
+        <div class="card-caption">Best K-Drama scenes</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/drfXk7TlBWc" title="Aki Edits short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>AKI EDITS</span><span>▶ shorts</span></div>
+      </div>
+      <div class="card k">
+        <div class="card-caption">Plot twist on plot twist</div>
+        <div class="embed-wrap"><iframe src="https://www.youtube.com/embed/uPjUZNvTH1Q" title="Aki Edits short" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe></div>
+        <div class="card-foot"><span>AKI EDITS</span><span>▶ shorts</span></div>
+      </div>
+    </div>
+
+    <div class="channel-cta k">
+      <p><b>The channel is growing fast.</b>Get in early — new K-drama edits dropping regularly.</p>
+      <a class="btn btn-kdrama" href="https://youtube.com/@AKI_VFX-v6l" target="_blank" rel="noopener">Visit Aki Edits →</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>Edited by Aki · Delhi, India</p>
+  <p class="credit">All clips belong to their original creators/studios · used for edit/commentary purposes</p>
+</footer>
+
+<script>
+  function showTab(tab){
+    document.getElementById('panel-anime').classList.toggle('visible', tab==='anime');
+    document.getElementById('panel-kdrama').classList.toggle('visible', tab==='kdrama');
+    document.getElementById('navAnime').className = 'nav-tab' + (tab==='anime' ? ' active-anime' : '');
+    document.getElementById('navKdrama').className = 'nav-tab' + (tab==='kdrama' ? ' active-kdrama' : '');
+  }
+  showTab('anime');
+</script>
+
+</body>
+</html>
